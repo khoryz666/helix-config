@@ -1,33 +1,68 @@
-theme = "github_dark_tritanopia"
+theme = "tokyonight"
 
+# General Helix's configuration
 [editor]
 line-number = "relative"
-bufferline = "multiple"
 cursorline = true
-scrolloff = 8
-rulers = [80, 100]
-text-width = 88
+color-modes = true
+auto-completion = true
+auto-format = true
 true-color = true
-undercurl = true
 
-[editor.soft-wrap]
-enable = true
-
+# Cursor type
 [editor.cursor-shape]
-insert = "bar"
+insert = "block"
 normal = "block"
-select = "underline"
+select = "block"
+
+# Helix's statusline
+[editor.statusline]
+left = ["mode", "spacer", "version-control", "spinner"]
+center = ["file-base-name", "diagnostics"]
+right = ["workspace-diagnostics", "spacer", "file-encoding", "spacer", "position-percentage", "spacer", "position", "spacer"]
+separator = " "
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+
+# File explorer configuration
+[editor.file-picker]
+hidden = false
+parents = false
+
+[editor.whitespace]
+render = "none"
 
 [editor.indent-guides]
-render = true
+render = false
+character = "⸽" # Some characters that work well: "▏", "┆", "┊", "⸽"
+skip-levels = 1
 
-[editor.gutters]
-layout = ["diff", "diagnostics", "spacer", "line-numbers"]
-
-[editor.statusline]
-left = ["mode", "spinner", "file-name", "file-modification-indicator"]
-center = ["diagnostics"]
-right = ["selections", "position-percentage", "file-encoding", "file-type"]
-
+# LSP Server configuration
 [editor.lsp]
-display-inlay-hints = true
+display-messages = true
+auto-signature-help	= true
+display-signature-help-docs	= true
+
+# Auto-pairs
+[editor.auto-pairs]
+'(' = ')'
+'{' = '}'
+'[' = ']'
+'"' = '"'
+'`' = '`'
+"'" = "'"
+
+# Remapping some Keymaps
+[keys.normal]
+C-s = ":w" # Maps the Ctrl-s to the typable command :w which is an alias for :write (save file)
+C-h = "move_prev_word_end"
+C-l = "move_next_word_start"
+C-a = "select_all"
+C-c = "yank_joined_to_clipboard"
+C-v = "paste_clipboard_after"
+
+[keys.insert]
+k = { j = "normal_mode" } # Maps `kj` to exit insert mode
+C-left = "move_prev_word_start"
+C-right = "move_next_word_end"

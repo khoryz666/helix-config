@@ -9,8 +9,8 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
 ## Contents
 
 - `config.toml` — editor settings: `github_dark_tritanopia` theme, relative line
-  numbers, bufferline, soft wrap at 88 columns, rulers at 80/100, bar cursor in
-  insert mode, indent guides, LSP inlay hints.
+  numbers, bufferline, auto-format, soft wrap at 88 columns, rulers at 80/100,
+  bar cursor in insert mode, indent guides, LSP inlay hints.
 
 ## Language servers
 

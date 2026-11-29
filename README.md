@@ -8,9 +8,21 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
 
 ## Contents
 
-- `config.toml` — editor settings: `github_dark_tritanopia` theme, relative line
-  numbers, bufferline, auto-format, soft wrap at 88 columns, rulers at 80/100,
-  bar cursor in insert mode, indent guides, LSP inlay hints.
+- `config.toml` — editor settings: `tokyonight` theme, relative line numbers,
+  cursorline, block cursor, a custom statusline with version control and
+  workspace diagnostics, auto-format, auto-completion, LSP signature help,
+  auto-pairs, whitespace markers off, indent guides off, and a small set of
+  keymaps.
+
+## Keymaps
+
+- `Ctrl-s` saves the current file.
+- `Ctrl-h` and `Ctrl-l` move to the previous and next word.
+- `Ctrl-a` selects all.
+- `Ctrl-c` yanks the selections joined into the clipboard.
+- `Ctrl-v` pastes the clipboard after the cursor.
+- `kj` in insert mode returns to normal mode.
+- `Ctrl-left` and `Ctrl-right` move by word in insert mode.
 
 ## Language servers
 
@@ -37,6 +49,7 @@ Notes:
 
 ## Version
 
-Config keys are validated against Helix 24.7. `[editor.inline-diagnostics]`,
-`whitespace.render = "trailing"` and the `position` statusline element need
-Helix 24.8+.
+Config keys are validated against Helix 24.7. `[editor.inline-diagnostics]` and
+`whitespace.render = "trailing"` are not available on 24.7. The
+`render = "none"` string form and the `position` statusline element used here
+do work on 24.7.

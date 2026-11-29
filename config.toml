@@ -1,0 +1,33 @@
+theme = "github_dark_tritanopia"
+
+[editor]
+line-number = "relative"
+bufferline = "multiple"
+cursorline = true
+scrolloff = 8
+rulers = [80, 100]
+text-width = 88
+true-color = true
+undercurl = true
+
+[editor.soft-wrap]
+enable = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.indent-guides]
+render = true
+
+[editor.gutters]
+layout = ["diff", "diagnostics", "spacer", "line-numbers"]
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "file-modification-indicator"]
+center = ["diagnostics"]
+right = ["selections", "position-percentage", "file-encoding", "file-type"]
+
+[editor.lsp]
+display-inlay-hints = true

@@ -15,6 +15,8 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
   workspace diagnostics, auto-format, auto-completion, LSP signature help and
   inlay hints, indent guides, gutter diff and diagnostics, auto-pairs, and a
   small set of keymaps.
+- `languages.toml` — pins `pylsp`, `nil` and `typescript-language-server` for
+  Python, Nix and JS/TS. Formatters stay on Helix defaults.
 
 ## Keymaps
 
@@ -28,8 +30,8 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
 
 ## Language servers
 
-Helix 24.7 picks these up by name, so no `languages.toml` is needed. Install
-the binaries:
+Helix 24.7 picks these up by name and `languages.toml` pins them, so the choice
+is versioned. Install the binaries:
 
 ```sh
 pipx install python-lsp-server                                # python  -> pylsp

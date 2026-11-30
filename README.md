@@ -1,6 +1,6 @@
 # Helix config
 
-My [Helix](https://helix-editor.com) setup. Clone into `~/.config/helix`:
+My [Helix](https://helix-editor.com) setup. Clone it into `~/.config/helix`:
 
 ```sh
 git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
@@ -8,14 +8,13 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
 
 ## Contents
 
-- `config.toml` — editor settings: `ayu_dark` theme, relative line numbers,
-  a multiple bufferline, cursorline, scrolloff 8, 80/100 column rulers and an
-  88 column text width, undercurl, soft wrap at text width, block/bar/underline
-  cursors, a custom statusline with modification indicator, version control and
-  workspace diagnostics, auto-format, auto-completion, LSP signature help and
-  inlay hints, indent guides, gutter diff and diagnostics, auto-pairs, and a
-  small set of keymaps.
-- `languages.toml` — pins `pylsp`, `nil` and `typescript-language-server` for
+- `config.toml` holds the editor settings. The theme is `ayu_dark`, line
+  numbers are relative, the bufferline is multiple, and soft wrap follows the
+  88 column text width. Rulers mark columns 80 and 100. The statusline shows
+  the mode, file name, modification indicator, version control, diagnostics,
+  selections and cursor position. Auto-format, auto-completion, LSP signature
+  help and inlay hints are on, along with indent guides and gutter diffs.
+- `languages.toml` pins `pylsp`, `nil` and `typescript-language-server` for
   Python, Nix and JS/TS. Formatters stay on Helix defaults.
 
 ## Keymaps
@@ -30,8 +29,8 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
 
 ## Language servers
 
-Helix 24.7 picks these up by name and `languages.toml` pins them, so the choice
-is versioned. Install the binaries:
+Helix 24.7 finds these servers by name. `languages.toml` pins the choice so it
+stays versioned. Install the binaries:
 
 ```sh
 pipx install python-lsp-server                                # python  -> pylsp
@@ -46,9 +45,9 @@ Notes:
 
 - TypeScript is pinned to 5.x. `typescript@7` has no `lib/tsserver.js` and the
   language server refuses to start.
-- `typescript-language-server` 6.1 wants Node >= 22 but works on 18 in practice;
-  pin `@4` if it breaks.
-- Python uses `pylsp` (the 24.7 default), so there is no type checking. Switch
+- `typescript-language-server` 6.1 wants Node >= 22 but works on 18 in practice.
+  Pin `@4` if it breaks.
+- Python uses `pylsp`, the 24.7 default, so there is no type checking. Switch
   to pyright with a `[[language]]` override if wanted.
 
 ## Version

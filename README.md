@@ -8,11 +8,13 @@ git clone git@github.com:khoryz666/helix-config.git ~/.config/helix
 
 ## Contents
 
-- `config.toml` — editor settings: `tokyonight` theme, relative line numbers,
-  cursorline, block cursor, a custom statusline with version control and
-  workspace diagnostics, auto-format, auto-completion, LSP signature help,
-  auto-pairs, whitespace markers off, indent guides off, and a small set of
-  keymaps.
+- `config.toml` — editor settings: `ayu_dark` theme, relative line numbers,
+  a multiple bufferline, cursorline, scrolloff 8, 80/100 column rulers and an
+  88 column text width, undercurl, soft wrap at text width, block/bar/underline
+  cursors, a custom statusline with modification indicator, version control and
+  workspace diagnostics, auto-format, auto-completion, LSP signature help and
+  inlay hints, indent guides, gutter diff and diagnostics, auto-pairs, and a
+  small set of keymaps.
 
 ## Keymaps
 

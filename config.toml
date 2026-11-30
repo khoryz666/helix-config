@@ -3,23 +3,32 @@ theme = "ayu_dark"
 # General Helix's configuration
 [editor]
 line-number = "relative"
+bufferline = "multiple"
 cursorline = true
+scrolloff = 8
+rulers = [80, 100]
+text-width = 88
 color-modes = true
 auto-completion = true
 auto-format = true
 true-color = true
+undercurl = true
+
+[editor.soft-wrap]
+enable = true
+wrap-at-text-width = true
 
 # Cursor type
 [editor.cursor-shape]
-insert = "block"
+insert = "bar"
 normal = "block"
-select = "block"
+select = "underline"
 
 # Helix's statusline
 [editor.statusline]
-left = ["mode", "spacer", "version-control", "spinner"]
-center = ["file-base-name", "diagnostics"]
-right = ["workspace-diagnostics", "spacer", "file-encoding", "spacer", "position-percentage", "spacer", "position", "spacer"]
+left = ["mode", "spacer", "spinner", "file-name", "file-modification-indicator", "version-control"]
+center = ["diagnostics"]
+right = ["workspace-diagnostics", "spacer", "selections", "spacer", "position-percentage", "spacer", "position", "spacer", "file-encoding", "spacer", "file-type"]
 separator = " "
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
@@ -34,15 +43,19 @@ parents = false
 render = "none"
 
 [editor.indent-guides]
-render = false
+render = true
 character = "⸽" # Some characters that work well: "▏", "┆", "┊", "⸽"
 skip-levels = 1
+
+[editor.gutters]
+layout = ["diff", "diagnostics", "spacer", "line-numbers"]
 
 # LSP Server configuration
 [editor.lsp]
 display-messages = true
-auto-signature-help	= true
-display-signature-help-docs	= true
+auto-signature-help = true
+display-signature-help-docs = true
+display-inlay-hints = true
 
 # Auto-pairs
 [editor.auto-pairs]
